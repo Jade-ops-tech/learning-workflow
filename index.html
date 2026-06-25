@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 · Trade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="login-wrap">
+    <section class="login-card">
+      <header class="brand">
+        <div class="brand-logo">T</div>
+        <h1 class="brand-name">Trade</h1>
+        <p class="brand-sub">登录你的交易账户</p>
+      </header>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <div class="field">
+          <label for="account">账号 / 邮箱</label>
+          <input
+            type="text"
+            id="account"
+            name="account"
+            autocomplete="username"
+            placeholder="请输入账号或邮箱"
+            required
+          />
+          <span class="error" data-for="account"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">密码</label>
+          <div class="password-box">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="请输入密码"
+              required
+              minlength="6"
+            />
+            <button type="button" class="toggle-pwd" id="togglePwd" aria-label="显示密码">👁</button>
+          </div>
+          <span class="error" data-for="password"></span>
+        </div>
+
+        <div class="field-row">
+          <label class="remember">
+            <input type="checkbox" id="remember" name="remember" />
+            <span>记住我</span>
+          </label>
+          <a class="link" href="#">忘记密码？</a>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <span class="btn-text">登 录</span>
+          <span class="spinner" hidden></span>
+        </button>
+
+        <p class="form-msg" id="formMsg" role="alert"></p>
+      </form>
+
+      <div class="divider"><span>或</span></div>
+
+      <div class="oauth">
+        <button type="button" class="btn-oauth">微信登录</button>
+        <button type="button" class="btn-oauth">Google</button>
+      </div>
+
+      <footer class="signup">
+        还没有账户？<a class="link" href="#">立即注册</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
